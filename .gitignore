@@ -1,0 +1,29 @@
+# Rust
+/target/
+Cargo.lock
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build files
+*.crx
+*.pem
+*.xpi
+*.zip
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak

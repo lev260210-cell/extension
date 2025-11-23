@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор трафика</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-top">
+        <h1>🚀 Генератор трафика</h1>
+        <button id="themeToggle" class="theme-toggle" title="Переключить тему">🌙</button>
+      </div>
+      <p class="subtitle">Автоматическая генерация разнообразного трафика</p>
+    </div>
+
+    <div class="status" id="status">
+      <span class="status-indicator" id="statusIndicator"></span>
+      <span id="statusText">Остановлено</span>
+    </div>
+
+    <!-- Вкладки -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="settings">⚙️ Настройки</button>
+      <button class="tab-btn" data-tab="stats">📊 Статистика</button>
+    </div>
+
+    <!-- Вкладка настроек -->
+    <div class="tab-content active" id="settingsTab">
+      <div class="settings">
+        <!-- Предустановки частоты -->
+        <div class="presets-section">
+          <label>Режим частоты:</label>
+          <div class="presets">
+            <button class="preset-btn" data-preset="max">🔥 Максимальная</button>
+            <button class="preset-btn active" data-preset="high">⚡ Высокая</button>
+            <button class="preset-btn" data-preset="medium">📊 Средняя</button>
+            <button class="preset-btn" data-preset="low">🐌 Низкая</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label for="minInterval">
+            Минимальный интервал (сек):
+            <span id="minIntervalValue">5</span>
+          </label>
+          <input type="range" id="minInterval" min="2" max="300" value="5" step="1">
+        </div>
+
+        <div class="setting-group">
+          <label for="maxInterval">
+            Максимальный интервал (сек):
+            <span id="maxIntervalValue">30</span>
+          </label>
+          <input type="range" id="maxInterval" min="5" max="600" value="30" step="5">
+        </div>
+
+        <div class="info">
+          <p>Интервал между посещениями: <strong id="intervalRange">5-30 сек</strong></p>
+          <p class="small">Частота: ~<span id="frequency">120</span> посещений/час</p>
+          <p class="small">Активных категорий: <strong id="activeCategoriesCount">Все</strong></p>
+        </div>
+      </div>
+
+      <!-- Фильтры по категориям -->
+      <div class="categories-section">
+        <h3>📂 Фильтры по категориям</h3>
+        <div class="categories-controls">
+          <button id="selectAllCategories" class="btn-category-control">Выбрать все</button>
+          <button id="deselectAllCategories" class="btn-category-control">Снять все</button>
+        </div>
+        <div class="categories-list" id="categoriesList">
+          <!-- Категории будут добавлены динамически -->
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="btn btn-primary">▶ Запустить</button>
+        <button id="stopBtn" class="btn btn-secondary" disabled>⏹ Остановить</button>
+      </div>
+    </div>
+
+    <!-- Вкладка статистики -->
+    <div class="tab-content" id="statsTab" style="display: none;">
+      <div class="stats">
+        <div class="stat-item">
+          <span>📅 Посещений сегодня:</span>
+          <strong id="visitsToday">0</strong>
+        </div>
+        <div class="stat-item">
+          <span>📈 Всего посещений:</span>
+          <strong id="totalVisits">0</strong>
+        </div>
+        <div class="stat-item" id="sessionDurationItem" style="display: none;">
+          <span>⏱️ Время работы:</span>
+          <strong id="sessionDuration">0 сек</strong>
+        </div>
+        <div class="stat-item">
+          <span>🌐 Доступно сайтов:</span>
+          <strong>60+</strong>
+        </div>
+        <div class="stat-item">
+          <span>✅ Статус:</span>
+          <strong style="color: #4CAF50;">Проверенные</strong>
+        </div>
+        <button id="resetStatsBtn" class="btn-small">🔄 Сбросить статистику</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p class="small">Расширение работает в фоне и создает разнообразную историю посещений</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
+

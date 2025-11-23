@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Автоматическое создание иконок</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin: 10px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .info {
+      margin: 20px 0;
+      padding: 15px;
+      background: #e8f5e9;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 Создание иконок для расширения</h1>
+  <div class="info">
+    <p><strong>Инструкция:</strong></p>
+    <p>1. Нажмите кнопку ниже</p>
+    <p>2. Иконки будут автоматически скачаны</p>
+    <p>3. Сохраните их в папку: <code>chrome-extension/icons/</code></p>
+    <p>4. Перезагрузите расширение в Chrome</p>
+  </div>
+  
+  <button onclick="createIcons()">📥 Создать и скачать иконки</button>
+  
+  <div id="status"></div>
+
+  <script>
+    async function createIcons() {
+      const sizes = [16, 48, 128];
+      const statusDiv = document.getElementById('status');
+      statusDiv.innerHTML = '<p>Создание иконок...</p>';
+      
+      for (const size of sizes) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Рисуем фон с градиентом
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, '#4CAF50');
+        gradient.addColorStop(1, '#45a049');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+
+        // Рисуем закругленные углы
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.beginPath();
+        const radius = size * 0.2;
+        ctx.moveTo(radius, 0);
+        ctx.lineTo(size - radius, 0);
+        ctx.quadraticCurveTo(size, 0, size, radius);
+        ctx.lineTo(size, size - radius);
+        ctx.quadraticCurveTo(size, size, size - radius, size);
+        ctx.lineTo(radius, size);
+        ctx.quadraticCurveTo(0, size, 0, size - radius);
+        ctx.lineTo(0, radius);
+        ctx.quadraticCurveTo(0, 0, radius, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Возвращаем режим рисования
+        ctx.globalCompositeOperation = 'source-over';
+
+        // Рисуем иконку (стрелка/play)
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        const margin = size * 0.25;
+        ctx.moveTo(margin, margin);
+        ctx.lineTo(size - margin, size / 2);
+        ctx.lineTo(margin, size - margin);
+        ctx.closePath();
+        ctx.fill();
+
+        // Скачиваем файл
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icon${size}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 'image/png');
+      }
+      
+      setTimeout(() => {
+        statusDiv.innerHTML = '<p style="color: green;">✅ Иконки созданы!<br>Сохраните их в папку chrome-extension/icons/</p>';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
+
+
